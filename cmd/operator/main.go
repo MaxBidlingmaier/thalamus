@@ -1,6 +1,7 @@
 // Copyright SAP SE
 // SPDX-License-Identifier: Apache-2.0
 
+// Temporary issue #257 fixture: a non-docs change must still run functional CI.
 package main
 
 import (
