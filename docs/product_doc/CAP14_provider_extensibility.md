@@ -4,7 +4,7 @@
 
 ## Purpose and scope
 
-A provider uses a model deployment configuration to manage an inference runtime. It supplies a serving destination, supported interactions, and observed state so Thalamus can publish usable inference through Gateway API. Each provider must enable at least one supported OpenAI-compatible or Anthropic-compatible REST interface under CAP-02.
+A provider uses a model deployment configuration to manage an inference runtime. It supplies a serving destination, supported interactions, and observed state so Thalamus can publish usable inference through Gateway API. Each provider must enable a supported OpenAI-compatible REST API interface under [CAP-02's model-support scope](CAP02_consistent_inference_access.md#scope-and-product-boundaries). Its documented model coverage, capabilities, and limitations apply; interface compatibility alone does not guarantee support for every model or feature.
 
 Operators can choose serving stacks while keeping Thalamus's shared management, packaging, discovery, security, and accounting features. They can replace the native vLLM/llm-d stack in future or reuse an existing serving platform. KServe, NVIDIA Dynamo, and KAITO are candidate integrations; their support is not promised.
 

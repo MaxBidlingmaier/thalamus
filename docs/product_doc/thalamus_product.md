@@ -6,11 +6,13 @@
 
 ### Why Thalamus exists
 
-Thalamus lets organizations offer shared, self-hosted large language model (LLM) inference within infrastructure and a security perimeter they control. It manages model artifacts, deployments, request routing, and serving capacity, integrating with provider/platform isolation and security controls. Applications manage prompts and context.
+Thalamus lets organizations offer shared, self-hosted AI model inference within infrastructure and a security perimeter they control. It manages model artifacts, deployments, request routing, and serving capacity, integrating with provider/platform isolation and security controls. Applications manage prompts and context.
 
 ### Intended value
 
-Users discover and invoke models through documented OpenAI-compatible and Anthropic-compatible interfaces, within each offering's supported formats. Maintainers and operators use common Kubernetes-native management for deployment, readiness, discovery, and gateway publication.
+For now, supported models are those served through an OpenAI-compatible REST API interface within [CAP-02's operation scope](CAP02_consistent_inference_access.md#scope-and-product-boundaries), subject to the selected provider's model coverage, capabilities, and limitations. Support is not defined by a fixed list of model families or modalities. Anthropic-compatible interfaces are outside the current scope.
+
+Users discover and invoke models through the documented interface, within each offering's supported operations and model/provider limitations. Maintainers and operators use common Kubernetes-native management for deployment, readiness, discovery, and gateway publication.
 
 Vendor neutrality means choice across supported models, hardware, and providers, not identical capabilities for every combination. Deployments include datacenters, sovereign clouds, and disconnected sites. Compliance, offline readiness, and confidentiality depend on the complete deployment.
 
@@ -147,7 +149,7 @@ Inference users can discover and choose available models through their Thalamus 
 
 ### CAP-02: Consistent inference access
 
-Inference users can invoke available models through a common OpenAI-compatible or Anthropic-compatible interface, with supported generation, embedding, reranking, tokenization, and detokenization operations. They do not need a separate endpoint for every deployment or provider. Streamed generation responses let applications present results as they are generated; each offering's supported formats and interactions remain explicit.
+Inference users can invoke available models through a common OpenAI-compatible REST API interface and the defined reranking/tokenizer extensions, with supported generation, embedding, reranking, tokenization, and detokenization operations. They do not need a separate endpoint for every deployment or provider. Streamed generation responses let applications present results as they are generated; each offering's supported interactions and model/provider limitations remain explicit.
 
 **Status:** Confirmed need, including streaming and the defined operations. **Scenarios:** 1-3. **Definition and decisions:** [CAP-02](CAP02_consistent_inference_access.md).
 
@@ -225,7 +227,7 @@ Operators must be able to install/update Thalamus and required serving component
 
 ### CAP-14: Provider extensibility
 
-One instance supports different providers through common management and Gateway API publication. Each enables at least one supported OpenAI-compatible or Anthropic-compatible interface. Shared packaging, lifecycle, discovery, security, and accounting remain Thalamus responsibilities; tuning and scaling may vary explicitly by provider.
+One instance supports different providers through common management and Gateway API publication. Each enables a supported OpenAI-compatible REST API interface under CAP-02, subject to its documented model coverage, capabilities, and limitations. Shared packaging, lifecycle, discovery, security, and accounting remain Thalamus responsibilities; tuning and scaling may vary explicitly by provider.
 
 **Status:** Confirmed need for extensibility and coexistence. **Scenarios:** 1-4. **Definition and decisions:** [CAP-14](CAP14_provider_extensibility.md). Candidate integrations are not delivery commitments.
 

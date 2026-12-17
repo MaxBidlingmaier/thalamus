@@ -28,7 +28,7 @@ A model or remote-connection failure must not by itself disable unrelated offeri
 
 ### Timeouts, cancellation, and retries
 
-Operators must be able to configure request timeouts. Requests must support cancellation where the agreed OpenAI-compatible or Anthropic-compatible REST interaction and selected provider allow it. Timeout controls and cancellation behavior remain TBD.
+Operators must be able to configure request timeouts. Requests must support cancellation where the agreed OpenAI-compatible REST interaction under CAP-02 and selected provider allow it. Timeout controls and cancellation behavior remain TBD.
 
 Timeouts, cancellations, and interrupted streams must not be reported as successful completion. Cancellation or connection loss does not prove that local or remote execution stopped immediately. Available usage and outcomes must be accounted for under CAP-10.
 

@@ -10,6 +10,8 @@ Users invoke published offerings through one documented interface, selecting a m
 
 Scenarios 1-3. Local inference works independently of federation; disconnected operation uses models/dependencies within permitted connectivity, without public internet or a continuously reachable central inference service.
 
+For now, supported models are those served through an OpenAI-compatible REST API interface within the operation scope defined here, subject to the selected provider's model coverage, capabilities, and limitations. Support is defined by the exposed serving interface, not a fixed list of model families or modalities. Each offering must advertise its supported operations, inputs, outputs, and model/provider limitations through CAP-01. Interface compatibility alone does not guarantee that every provider can serve a model or expose all its features. Anthropic-compatible interfaces are outside the current scope.
+
 CAP-01 handles discovery/naming, CAP-03 deployment/lifecycle, and CAP-07 remote connections, catalog acquisition/selection, authentication, and forwarding. Thalamus uses serving providers, not a new inference engine. Consumption permissions grant no administration rights.
 
 Application prompts/context, retrieval, tool execution, moderation, guardrails, and provider-hosted application tools are outside scope. Smart model selection, spillover, substitution, and cross-instance failover are not commitments; CAP-17 governs recovery.
@@ -40,7 +42,6 @@ The common interface must provide these operations through offerings that suppor
 |---|---|---|
 | Chat completions | Submit conversational messages and generation parameters; receive a complete or streamed completion. | OpenAI-compatible `POST /v1/chat/completions`. |
 | Responses | Submit supported generation inputs; receive complete or streamed output. | OpenAI-compatible `POST /v1/responses`. |
-| Messages | Submit conversational messages and supported generation parameters; receive complete or streamed message content. | Anthropic-compatible `POST /v1/messages`. |
 | Embeddings | Submit supported inputs; receive model-produced embedding vectors. | OpenAI-compatible `POST /v1/embeddings`. |
 | Reranking | Submit a query and candidate inputs; receive model-produced relevance scores and rankings. | `POST /v1/rerank` and `POST /v2/rerank`, using the agreed contract for each path. |
 | Tokenization | Obtain a token representation of supported input using the selected model's tokenizer. | `POST /tokenize`, using the agreed model-tokenization contract. |
@@ -50,15 +51,15 @@ All listed operations are required product scope, regardless of implementation/t
 
 `GET /v1/models` is the OpenAI-compatible discovery entry point governed by CAP-01's catalog contract.
 
-Other OpenAI or Anthropic endpoints require an explicit scope decision. API-format labels and integrated-engine capabilities do not extend this operation scope automatically.
+Other OpenAI endpoints and any Anthropic-compatible interface require an explicit scope decision. API-format labels and integrated-engine capabilities do not extend this operation scope automatically.
 
 ### 3. API compatibility and model-specific limitations
 
-Users must be able to use documented compatible HTTP clients and OpenAI/Anthropic libraries with the Thalamus endpoint and credentials, without per-provider client integration. Contracts must define versions, request/response structures, parameters/headers, stream events, errors, and extensions. Standard meanings/types must be preserved; unsupported or provider-specific features must be explicit.
+Users must be able to use documented compatible HTTP clients and OpenAI libraries with the Thalamus endpoint and credentials, without per-provider client integration. Contracts must define versions, request/response structures, parameters/headers, stream events, errors, and extensions. Standard meanings/types must be preserved; unsupported or provider-specific features must be explicit.
 
-Formats are not interchangeable, and each offering need not support both. Cross-format translation is not assumed and is excluded by CAP-07. Providers must document model-dependent modalities, tool-call generation, structured output, and context/output limits through CAP-01. Supported inputs/parameters must retain their meaning; unsupported requests must fail clearly.
+Cross-format translation is outside scope and is excluded by CAP-07. Provider limitations apply to each offering. Providers must document their model coverage and model/provider-dependent modalities, tool-call generation, structured output, and context/output limits through CAP-01. Supported inputs/parameters must retain their meaning; unsupported requests must fail clearly.
 
-Reranking/tokenizer contracts are not OpenAI/Anthropic standard operations. `/v1/rerank` and `/v2/rerank` need separate defined meanings and compatibility rules. Integration details refine, not reduce, the required operation scope; full upstream parity and identical provider behavior are not assumed.
+Reranking/tokenizer contracts are not OpenAI standard operations. `/v1/rerank` and `/v2/rerank` need separate defined meanings and compatibility rules. Integration details refine, not reduce, the required operation scope; full upstream parity and identical provider behavior are not assumed.
 
 ### 4. Complete and streamed responses
 

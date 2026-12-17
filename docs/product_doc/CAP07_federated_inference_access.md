@@ -10,7 +10,7 @@ Users discover and invoke remote Thalamus offerings through one local interface 
 
 Scenario 3. Federation must work as a standalone component; local serving must work without it. Combined deployments present local and permitted remote offerings together through [CAP-01's catalog](CAP01_model_discovery.md) and the common inference interface. Internal structure remains an architecture decision.
 
-Connections are to Thalamus instances, not arbitrary third-party services or engine endpoints. Both OpenAI and Anthropic interfaces are exposed, but a model may support only one; cross-format translation is excluded. No weights, images, deployment parameters, or remote administrative authority are transferred.
+Connections are to Thalamus instances, not arbitrary third-party services or engine endpoints. For now, federation exposes only the OpenAI-compatible REST API interface and defined extensions under [CAP-02](CAP02_consistent_inference_access.md#scope-and-product-boundaries), subject to each remote offering's model/provider limitations. Anthropic-compatible interfaces and cross-format translation are outside scope. No weights, images, deployment parameters, or remote administrative authority are transferred.
 
 Cross-instance balancing, smart model routing, spillover, and failover are outside scope. Runtime request/response caching, if provided, is separate from retained catalog information.
 
@@ -36,7 +36,7 @@ The local service operator must be able to establish, inspect, update, disable, 
 Each connection must identify:
 
 - The remote endpoint URL.
-- The remote API type: OpenAI-compatible or Anthropic-compatible.
+- The remote API type: OpenAI-compatible for now.
 - A connection name and a unique endpoint prefix used to distinguish its models in the local catalog.
 - Credentials for remote catalog retrieval.
 - The inference authentication mode and, where applicable, configured inference credentials.
